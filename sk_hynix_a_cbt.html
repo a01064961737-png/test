@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SK A+ 영어CBT" />
+  <title>SK hynix | 너의 A+을 위하여 - 영어 기말고사 실전 CBT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: #FFFFFF;
+      color: #111827;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Futuristic SK Orange & Red Ambient Orbs */
+    @keyframes ambientFloat {
+      0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.9; }
+      50% { transform: translate(-50%, -6px) scale(1.06); opacity: 1; }
+    }
+
+    .sk-ambient-orb-orange {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 280px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(244, 119, 37, 0.16) 0%, rgba(244, 119, 37, 0.05) 50%, rgba(255, 255, 255, 0) 75%);
+      pointer-events: none;
+      animation: ambientFloat 5s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .sk-ambient-orb-red {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      width: 220px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(234, 0, 44, 0.09) 0%, rgba(255, 255, 255, 0) 72%);
+      pointer-events: none;
+      transform: translateX(-35%);
+      z-index: 0;
+    }
+
+    .sk-gradient-bg {
+      background: linear-gradient(135deg, #EA002C 0%, #F47725 100%);
+    }
+
+    .sk-gradient-text {
+      background: linear-gradient(135deg, #EA002C 0%, #F47725 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Futuristic Tech Grid Background */
+    .sk-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(244, 119, 37, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 119, 37, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Blue Circled Grammatical Clues */
+    .clue {
+      display: inline-block;
+      border: 2px solid #2563EB;
+      border-radius: 9999px;
+      padding: 0 8px;
+      margin: 0 1px;
+      color: #1D4ED8;
+      background-color: rgba(37, 99, 235, 0.07);
+      font-weight: 800;
+      line-height: 1.38;
+    }
+
+    .formula {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.48;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <div class="w-full max-w-[480px] min-h-screen mx-auto bg-white border-x border-gray-100 flex flex-col relative">
+
+    <!-- =====================================================================
+         TOP HEADER (2-ROW CLEAN MOBILE BAR - NEVER CRAMPED)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#F1F3F5]">
+      <!-- Row 1: Exact SK Logo + hynix Badge | Auto-Save Pill + Install/Backup -->
+      <!-- Row 1: Exact SK Inline SVG Logo + hynix Badge | Auto-Save Pill + Install/Backup -->
+      <div class="flex items-center justify-between px-4 h-[52px]">
+        <button type="button" onclick="switchTab('home')" class="flex items-center gap-2 focus:outline-none" aria-label="홈으로">
+          <svg viewBox="0 0 200 142" xmlns="http://www.w3.org/2000/svg" aria-label="SK Logo" style="width: 44px; height: 31px; flex-shrink: 0; display: block;">
+            <path fill="#EA002C" d="M75.1,80.0Q68.5,80.0 68.5,108.9Q68.5,137.8 69.2,138.1Q70.0,138.5 72.5,138.1Q75.0,137.8 77.0,136.6Q79.0,135.5 79.8,134.5Q80.5,133.5 81.2,130.5Q82.0,127.5 82.1,120.5Q82.2,113.5 83.1,114.0Q84.0,114.5 92.4,126.0Q100.8,137.5 107.0,137.9Q113.2,138.2 115.1,138.0Q117.0,137.8 117.0,137.1Q117.0,136.5 105.6,122.1Q94.2,107.8 94.4,107.1Q94.5,106.5 105.2,93.2Q116.0,80.0 108.1,80.0Q100.2,80.0 91.6,91.4Q83.0,102.8 82.4,102.1Q81.8,101.5 81.8,90.8Q81.8,80.0 75.1,80.0Z M55.9,80.6Q55.2,80.2 49.2,79.1Q43.2,78.0 40.5,78.1Q37.8,78.2 33.4,79.8Q29.0,81.2 26.4,83.9Q23.8,86.5 22.4,89.9Q21.0,93.2 21.0,96.1Q21.0,99.0 21.8,101.2Q22.5,103.5 25.4,106.5Q28.2,109.5 35.4,113.2Q42.5,117.0 44.1,118.6Q45.8,120.2 46.0,121.5Q46.2,122.8 45.4,124.5Q44.5,126.2 42.1,127.2Q39.8,128.2 36.0,128.0Q32.2,127.8 27.9,126.1Q23.5,124.5 21.0,129.0Q18.5,133.5 18.8,134.0Q19.0,134.5 21.6,135.8Q24.2,137.0 27.0,137.8Q29.8,138.5 35.9,138.8Q42.0,139.0 46.6,137.6Q51.2,136.2 53.0,135.0Q54.8,133.8 57.0,130.5Q59.2,127.2 59.8,125.4Q60.2,123.5 60.2,120.9Q60.2,118.2 59.2,115.4Q58.2,112.5 54.9,109.2Q51.5,106.0 44.4,102.4Q37.2,98.8 36.1,97.1Q35.0,95.5 35.4,93.6Q35.8,91.8 37.9,90.4Q40.0,89.0 45.1,89.4Q50.2,89.8 52.2,88.8Q54.2,87.8 55.5,85.2Q56.8,82.8 56.6,81.9Q56.5,81.0 55.9,80.6Z M106.8,25.1Q105.2,28.0 105.1,30.4Q105.0,32.8 108.0,40.0Q111.0,47.2 110.6,51.5Q110.2,55.8 107.4,59.5Q104.5,63.2 104.9,63.5Q105.2,63.8 110.2,63.6Q115.2,63.5 124.8,51.9Q134.2,40.2 134.8,40.6Q135.2,41.0 130.2,54.8Q125.2,68.5 125.2,69.2Q125.2,70.0 127.6,73.5Q130.0,77.0 132.0,81.5Q134.0,86.0 134.6,85.6Q135.2,85.2 135.9,83.2Q136.5,81.2 137.2,72.8Q138.0,64.2 138.5,63.2Q139.0,62.2 140.4,61.0Q141.8,59.8 143.9,59.2Q146.0,58.8 150.2,59.1Q154.5,59.5 160.9,58.6Q167.2,57.8 172.9,55.1Q178.5,52.5 175.4,50.4Q172.2,48.2 166.4,45.8Q160.5,43.2 152.9,41.4Q145.2,39.5 140.6,39.1Q136.0,38.8 131.9,33.4Q127.8,28.0 122.4,23.1Q117.0,18.2 115.9,18.2Q114.8,18.2 111.5,20.2Q108.2,22.2 106.8,25.1Z"/>
+            <path fill="#F47725" d="M194.4,65.6Q194.2,64.8 188.6,59.9Q183.0,55.0 175.8,57.5Q168.5,60.0 168.0,60.5Q167.5,61.0 162.0,61.8Q156.5,62.5 150.2,62.5Q144.0,62.5 142.9,63.4Q141.8,64.2 141.4,65.4Q141.0,66.5 140.5,73.9Q140.0,81.2 138.9,84.5Q137.8,87.8 136.9,88.8Q136.0,89.8 136.0,90.8Q136.0,91.8 136.2,92.1Q136.5,92.5 137.6,92.5Q138.8,92.5 140.9,91.8Q143.0,91.0 143.6,90.4Q144.2,89.8 152.4,86.0Q160.5,82.2 163.9,81.1Q167.2,80.0 167.8,79.4Q168.2,78.8 180.9,73.1Q193.5,67.5 194.0,67.0Q194.5,66.5 194.4,65.6Z M86.2,3.1Q82.8,2.5 82.2,3.8Q81.8,5.0 84.9,34.8Q88.0,64.5 88.5,65.1Q89.0,65.8 90.5,65.8Q92.0,65.8 95.4,64.8Q98.8,63.8 101.2,61.8Q103.8,59.8 105.2,57.5Q106.8,55.2 107.2,51.5Q107.8,47.8 104.9,40.5Q102.0,33.2 101.9,30.9Q101.8,28.5 102.8,25.4Q103.8,22.2 105.5,20.4Q107.2,18.5 109.5,17.2Q111.8,16.0 111.9,15.2Q112.0,14.5 107.6,11.8Q103.2,9.0 96.5,6.4Q89.8,3.8 86.2,3.1Z"/>
+          </svg>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold tracking-tight bg-orange-50 text-[#EA580C] border border-orange-200/80">
+            hynix · A+ CBT
+          </span>
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <span id="save-indicator" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10.5px] font-extrabold transition-transform duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span id="save-indicator-text">자동저장 ✓</span>
+          </span>
+          <button
+            type="button"
+            onclick="openSystemModal('install')"
+            class="px-2.5 py-1.5 rounded-xl bg-gray-900 text-white text-[11px] font-extrabold active:scale-95 transition-transform"
+          >
+            📲 설치/백업
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Clean 3-Tab Switcher -->
+      <nav class="grid grid-cols-3 border-t border-gray-100 bg-white px-2" aria-label="메인 메뉴">
+        <button
+          id="tab-btn-home"
+          type="button"
+          onclick="switchTab('home')"
+          class="py-2.5 text-[13px] font-extrabold text-center border-b-2 border-[#EA002C] text-[#EA002C] transition-colors"
+        >
+          홈
+        </button>
+        <button
+          id="tab-btn-quiz"
+          type="button"
+          onclick="switchTab('quiz')"
+          class="py-2.5 text-[13px] font-bold text-center border-b-2 border-transparent text-gray-500 transition-colors"
+        >
+          문제풀기
+        </button>
+        <button
+          id="tab-btn-notes"
+          type="button"
+          onclick="switchTab('notes')"
+          class="py-2.5 text-[13px] font-bold text-center border-b-2 border-transparent text-gray-500 inline-flex items-center justify-center gap-1.5 transition-colors"
+        >
+          <span>오답노트</span>
+          <span id="tab-wrong-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-[#EA002C] text-white leading-4">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- =====================================================================
+         TAB 1: HOME (SK CAREERS EDITORIAL + FUTURISTIC AMBIENT HERO)
+         ===================================================================== -->
+    <main id="view-home" class="flex-1 px-4 pt-5 pb-10">
+      <section class="relative overflow-hidden rounded-3xl bg-white sk-tech-grid border border-gray-200/90 px-5 pt-8 pb-6 text-center shadow-[0_12px_36px_rgba(17,24,39,0.05)]">
+        <div class="sk-ambient-orb-orange"></div>
+        <div class="sk-ambient-orb-red"></div>
+
+        <div class="relative z-10">
+          <!-- Centered Exact SK Inline SVG Logo -->
+          <div class="flex justify-center mb-3">
+            <svg viewBox="0 0 200 142" xmlns="http://www.w3.org/2000/svg" aria-label="SK Logo" style="width: 112px; height: 80px; display: block;">
+              <path fill="#EA002C" d="M75.1,80.0Q68.5,80.0 68.5,108.9Q68.5,137.8 69.2,138.1Q70.0,138.5 72.5,138.1Q75.0,137.8 77.0,136.6Q79.0,135.5 79.8,134.5Q80.5,133.5 81.2,130.5Q82.0,127.5 82.1,120.5Q82.2,113.5 83.1,114.0Q84.0,114.5 92.4,126.0Q100.8,137.5 107.0,137.9Q113.2,138.2 115.1,138.0Q117.0,137.8 117.0,137.1Q117.0,136.5 105.6,122.1Q94.2,107.8 94.4,107.1Q94.5,106.5 105.2,93.2Q116.0,80.0 108.1,80.0Q100.2,80.0 91.6,91.4Q83.0,102.8 82.4,102.1Q81.8,101.5 81.8,90.8Q81.8,80.0 75.1,80.0Z M55.9,80.6Q55.2,80.2 49.2,79.1Q43.2,78.0 40.5,78.1Q37.8,78.2 33.4,79.8Q29.0,81.2 26.4,83.9Q23.8,86.5 22.4,89.9Q21.0,93.2 21.0,96.1Q21.0,99.0 21.8,101.2Q22.5,103.5 25.4,106.5Q28.2,109.5 35.4,113.2Q42.5,117.0 44.1,118.6Q45.8,120.2 46.0,121.5Q46.2,122.8 45.4,124.5Q44.5,126.2 42.1,127.2Q39.8,128.2 36.0,128.0Q32.2,127.8 27.9,126.1Q23.5,124.5 21.0,129.0Q18.5,133.5 18.8,134.0Q19.0,134.5 21.6,135.8Q24.2,137.0 27.0,137.8Q29.8,138.5 35.9,138.8Q42.0,139.0 46.6,137.6Q51.2,136.2 53.0,135.0Q54.8,133.8 57.0,130.5Q59.2,127.2 59.8,125.4Q60.2,123.5 60.2,120.9Q60.2,118.2 59.2,115.4Q58.2,112.5 54.9,109.2Q51.5,106.0 44.4,102.4Q37.2,98.8 36.1,97.1Q35.0,95.5 35.4,93.6Q35.8,91.8 37.9,90.4Q40.0,89.0 45.1,89.4Q50.2,89.8 52.2,88.8Q54.2,87.8 55.5,85.2Q56.8,82.8 56.6,81.9Q56.5,81.0 55.9,80.6Z M106.8,25.1Q105.2,28.0 105.1,30.4Q105.0,32.8 108.0,40.0Q111.0,47.2 110.6,51.5Q110.2,55.8 107.4,59.5Q104.5,63.2 104.9,63.5Q105.2,63.8 110.2,63.6Q115.2,63.5 124.8,51.9Q134.2,40.2 134.8,40.6Q135.2,41.0 130.2,54.8Q125.2,68.5 125.2,69.2Q125.2,70.0 127.6,73.5Q130.0,77.0 132.0,81.5Q134.0,86.0 134.6,85.6Q135.2,85.2 135.9,83.2Q136.5,81.2 137.2,72.8Q138.0,64.2 138.5,63.2Q139.0,62.2 140.4,61.0Q141.8,59.8 143.9,59.2Q146.0,58.8 150.2,59.1Q154.5,59.5 160.9,58.6Q167.2,57.8 172.9,55.1Q178.5,52.5 175.4,50.4Q172.2,48.2 166.4,45.8Q160.5,43.2 152.9,41.4Q145.2,39.5 140.6,39.1Q136.0,38.8 131.9,33.4Q127.8,28.0 122.4,23.1Q117.0,18.2 115.9,18.2Q114.8,18.2 111.5,20.2Q108.2,22.2 106.8,25.1Z"/>
+              <path fill="#F47725" d="M194.4,65.6Q194.2,64.8 188.6,59.9Q183.0,55.0 175.8,57.5Q168.5,60.0 168.0,60.5Q167.5,61.0 162.0,61.8Q156.5,62.5 150.2,62.5Q144.0,62.5 142.9,63.4Q141.8,64.2 141.4,65.4Q141.0,66.5 140.5,73.9Q140.0,81.2 138.9,84.5Q137.8,87.8 136.9,88.8Q136.0,89.8 136.0,90.8Q136.0,91.8 136.2,92.1Q136.5,92.5 137.6,92.5Q138.8,92.5 140.9,91.8Q143.0,91.0 143.6,90.4Q144.2,89.8 152.4,86.0Q160.5,82.2 163.9,81.1Q167.2,80.0 167.8,79.4Q168.2,78.8 180.9,73.1Q193.5,67.5 194.0,67.0Q194.5,66.5 194.4,65.6Z M86.2,3.1Q82.8,2.5 82.2,3.8Q81.8,5.0 84.9,34.8Q88.0,64.5 88.5,65.1Q89.0,65.8 90.5,65.8Q92.0,65.8 95.4,64.8Q98.8,63.8 101.2,61.8Q103.8,59.8 105.2,57.5Q106.8,55.2 107.2,51.5Q107.8,47.8 104.9,40.5Q102.0,33.2 101.9,30.9Q101.8,28.5 102.8,25.4Q103.8,22.2 105.5,20.4Q107.2,18.5 109.5,17.2Q111.8,16.0 111.9,15.2Q112.0,14.5 107.6,11.8Q103.2,9.0 96.5,6.4Q89.8,3.8 86.2,3.1Z"/>
+            </svg>
+          </div>
+
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50/90 border border-orange-200 text-[#EA580C] text-[11px] font-extrabold tracking-wider mb-3">
+            SK hynix · FINAL EXAM CBT
+          </div>
+
+          <h1 class="text-[28px] font-black tracking-tight leading-tight mb-2">
+            <span class="sk-gradient-text">너의 A+을 위하여</span>
+          </h1>
+          <p class="text-[13px] font-semibold text-gray-500 leading-relaxed">
+            에너지산업설비과 영어 기말고사 실전 대비<br/>
+            핵심 58문항 · 즉시 채점 & 오답 HOLD 집중 시스템
+          </p>
+
+          <!-- 3-Column SK Careers KPI Metric Strip -->
+          <div class="grid grid-cols-3 mt-6 rounded-2xl bg-[#F8F9FA] border border-gray-200/80 divide-x divide-gray-200/80 overflow-hidden">
+            <div class="py-3.5 px-2">
+              <div class="text-[11px] font-bold text-gray-500">전체 문항</div>
+              <div class="mt-0.5 text-[21px] font-black text-gray-900 tabular-nums">58</div>
+            </div>
+            <div class="py-3.5 px-2">
+              <div class="text-[11px] font-bold text-gray-500">정답 완료</div>
+              <div id="kpi-done" class="mt-0.5 text-[21px] font-black text-emerald-600 tabular-nums">0</div>
+            </div>
+            <button type="button" onclick="switchTab('notes')" class="py-3.5 px-2 hover:bg-red-50/50 transition-colors">
+              <div class="text-[11px] font-bold text-gray-500">오답 HOLD</div>
+              <div id="kpi-wrong" class="mt-0.5 text-[21px] font-black text-[#EA002C] tabular-nums">0</div>
+            </button>
+          </div>
+
+          <!-- Two Prominent Action Buttons -->
+          <div class="mt-6 space-y-2.5">
+            <button
+              type="button"
+              onclick="launchQuiz({ random: false, wrongOnly: false, category: 'ALL' })"
+              class="w-full py-4 px-5 rounded-2xl sk-gradient-bg text-white text-[15px] font-extrabold shadow-[0_8px_22px_rgba(234,0,44,0.24)] active:scale-[0.99] transition-transform flex items-center justify-center gap-2"
+            >
+              <span>문제풀기 탭으로 들어가기</span>
+              <span>→</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="launchQuiz({ random: true, wrongOnly: false, category: 'ALL' })"
+              class="w-full py-3.5 px-5 rounded-2xl bg-white border-2 border-[#F47725] text-[#EA580C] text-[14px] font-extrabold hover:bg-orange-50/50 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+            >
+              <span>🔀 랜덤 모드로 바로 시작</span>
+            </button>
+          </div>
+
+          <!-- Part Quick Launch Pills -->
+          <div class="mt-5 pt-4 border-t border-gray-100">
+            <div class="text-[11px] font-extrabold text-gray-400 mb-2">파트별 바로 시작</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                onclick="launchQuiz({ random: false, wrongOnly: false, category: '특수 구문' })"
+                class="py-2.5 px-2 rounded-xl bg-gray-50 border border-gray-200/80 text-[11.5px] font-extrabold text-gray-700 active:bg-gray-100"
+              >
+                특수구문 15
+              </button>
+              <button
+                type="button"
+                onclick="launchQuiz({ random: false, wrongOnly: false, category: '시제' })"
+                class="py-2.5 px-2 rounded-xl bg-gray-50 border border-gray-200/80 text-[11.5px] font-extrabold text-gray-700 active:bg-gray-100"
+              >
+                시제 19
+              </button>
+              <button
+                type="button"
+                onclick="launchQuiz({ random: false, wrongOnly: false, category: '동명사' })"
+                class="py-2.5 px-2 rounded-xl bg-gray-50 border border-gray-200/80 text-[11.5px] font-extrabold text-gray-700 active:bg-gray-100"
+              >
+                동명사 24
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         TAB 2: QUIZ (1 QUESTION FOCUS MODE)
+         ===================================================================== -->
+    <main id="view-quiz" class="hidden flex-1 px-4 pt-3.5 pb-8">
+      <!-- Category Filter Row -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5">
+        <button type="button" id="cat-btn-ALL" onclick="setCategoryFilter('ALL')" class="px-3 py-1.5 rounded-full text-[11.5px] font-extrabold whitespace-nowrap bg-gray-900 text-white">
+          전체 58
+        </button>
+        <button type="button" id="cat-btn-특수 구문" onclick="setCategoryFilter('특수 구문')" class="px-3 py-1.5 rounded-full text-[11.5px] font-extrabold whitespace-nowrap bg-gray-100 text-gray-600">
+          특수구문 15
+        </button>
+        <button type="button" id="cat-btn-시제" onclick="setCategoryFilter('시제')" class="px-3 py-1.5 rounded-full text-[11.5px] font-extrabold whitespace-nowrap bg-gray-100 text-gray-600">
+          시제 19
+        </button>
+        <button type="button" id="cat-btn-동명사" onclick="setCategoryFilter('동명사')" class="px-3 py-1.5 rounded-full text-[11.5px] font-extrabold whitespace-nowrap bg-gray-100 text-gray-600">
+          동명사 24
+        </button>
+      </div>
+
+      <!-- Control Bar: Random + Auto-Advance + Progress -->
+      <div class="rounded-2xl bg-[#F8F9FA] border border-gray-200/80 p-3 mb-3">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span id="quiz-counter-label" class="text-[12.5px] font-black text-gray-900 tabular-nums">
+            현재 1 / 58
+          </span>
+
+          <div class="flex items-center gap-1.5">
+            <button
+              id="btn-toggle-random"
+              type="button"
+              onclick="toggleRandomMode()"
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-gray-200 bg-white text-gray-600"
+            >
+              🔀 랜덤 OFF
+            </button>
+            <button
+              id="btn-reshuffle"
+              type="button"
+              onclick="reshuffleCurrentQueue()"
+              class="hidden px-2 py-1.5 rounded-lg text-[11px] font-extrabold border border-orange-300 bg-orange-50 text-[#EA580C]"
+              title="재셔플"
+            >
+              ↻ 재셔플
+            </button>
+            <button
+              id="btn-toggle-auto"
+              type="button"
+              onclick="toggleAutoAdvance()"
+              class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-emerald-300 bg-emerald-50 text-emerald-700"
+            >
+              ⚡ 자동넘김 ON
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+          <div id="quiz-progress-fill" class="h-full sk-gradient-bg rounded-full transition-all duration-300" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <!-- Focus Wrong Mode Banner -->
+      <div id="wrong-drill-banner" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 flex items-center justify-between text-[12px] font-extrabold text-[#EA002C]">
+        <span>🔥 오답만 집중 풀기 진행 중</span>
+        <button type="button" onclick="exitWrongDrill()" class="underline text-gray-800">전체 보기</button>
+      </div>
+
+      <!-- Single Question Focus Card -->
+      <div id="quiz-card-mount"></div>
+
+      <!-- Prev / Jump / Next Bar -->
+      <div class="grid grid-cols-3 gap-2 mt-3.5 items-center">
+        <button
+          type="button"
+          onclick="prevQuestion()"
+          class="py-3 px-3 rounded-xl bg-gray-100 hover:bg-gray-200/80 text-gray-800 text-[13px] font-extrabold active:scale-95 transition-transform"
+        >
+          ← 이전
+        </button>
+
+        <select
+          id="quiz-jump-select"
+          onchange="jumpToQueueIndex(this.value)"
+          aria-label="문항 선택"
+          class="py-2.5 px-2 rounded-xl bg-white border border-gray-200 text-gray-900 text-[12.5px] font-extrabold text-center focus:outline-none focus:border-[#F47725]"
+        ></select>
+
+        <button
+          type="button"
+          onclick="nextQuestion()"
+          class="py-3 px-3 rounded-xl bg-gray-100 hover:bg-gray-200/80 text-gray-800 text-[13px] font-extrabold active:scale-95 transition-transform"
+        >
+          다음 →
+        </button>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         TAB 3: WRONG ANSWER NOTEBOOK ("오답노트")
+         ===================================================================== -->
+    <main id="view-notes" class="hidden flex-1 px-4 pt-4 pb-10">
+      <div class="rounded-2xl bg-[#F8F9FA] border border-gray-200/80 p-4 mb-4">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="text-[17px] font-black text-gray-900">
+            오답노트 보관함 (<span id="notes-total-num" class="text-[#EA002C]">0</span>문항)
+          </h2>
+        </div>
+        <p class="text-[12px] text-gray-500 leading-relaxed mb-3.5">
+          틀린 문항은 오답 횟수와 함께 영구 저장되며, 직접 <strong class="text-gray-800">✓ 마스터 완료 (해제)</strong>를 누르기 전까지 유지됩니다.
+        </p>
+        <button
+          id="btn-start-wrong-drill"
+          type="button"
+          onclick="launchQuiz({ random: false, wrongOnly: true, category: 'ALL' })"
+          class="w-full py-3.5 px-4 rounded-xl sk-gradient-bg text-white text-[13.5px] font-extrabold shadow-[0_6px_18px_rgba(234,0,44,0.2)] active:scale-[0.99] transition-transform"
+        >
+          🔥 오답만 집중 풀기 시작
+        </button>
+      </div>
+
+      <div id="notes-list-mount" class="space-y-3"></div>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: PWA HOME SCREEN INSTALL + 1-TAP BACKUP / RESTORE
+       ===================================================================== -->
+  <div id="system-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeSystemModal()">
+    <div class="w-full max-w-[420px] rounded-3xl bg-white p-5 shadow-2xl border border-gray-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <svg viewBox="0 0 200 142" xmlns="http://www.w3.org/2000/svg" aria-label="SK Logo" style="width: 34px; height: 24px; flex-shrink: 0; display: block;">
+            <path fill="#EA002C" d="M75.1,80.0Q68.5,80.0 68.5,108.9Q68.5,137.8 69.2,138.1Q70.0,138.5 72.5,138.1Q75.0,137.8 77.0,136.6Q79.0,135.5 79.8,134.5Q80.5,133.5 81.2,130.5Q82.0,127.5 82.1,120.5Q82.2,113.5 83.1,114.0Q84.0,114.5 92.4,126.0Q100.8,137.5 107.0,137.9Q113.2,138.2 115.1,138.0Q117.0,137.8 117.0,137.1Q117.0,136.5 105.6,122.1Q94.2,107.8 94.4,107.1Q94.5,106.5 105.2,93.2Q116.0,80.0 108.1,80.0Q100.2,80.0 91.6,91.4Q83.0,102.8 82.4,102.1Q81.8,101.5 81.8,90.8Q81.8,80.0 75.1,80.0Z M55.9,80.6Q55.2,80.2 49.2,79.1Q43.2,78.0 40.5,78.1Q37.8,78.2 33.4,79.8Q29.0,81.2 26.4,83.9Q23.8,86.5 22.4,89.9Q21.0,93.2 21.0,96.1Q21.0,99.0 21.8,101.2Q22.5,103.5 25.4,106.5Q28.2,109.5 35.4,113.2Q42.5,117.0 44.1,118.6Q45.8,120.2 46.0,121.5Q46.2,122.8 45.4,124.5Q44.5,126.2 42.1,127.2Q39.8,128.2 36.0,128.0Q32.2,127.8 27.9,126.1Q23.5,124.5 21.0,129.0Q18.5,133.5 18.8,134.0Q19.0,134.5 21.6,135.8Q24.2,137.0 27.0,137.8Q29.8,138.5 35.9,138.8Q42.0,139.0 46.6,137.6Q51.2,136.2 53.0,135.0Q54.8,133.8 57.0,130.5Q59.2,127.2 59.8,125.4Q60.2,123.5 60.2,120.9Q60.2,118.2 59.2,115.4Q58.2,112.5 54.9,109.2Q51.5,106.0 44.4,102.4Q37.2,98.8 36.1,97.1Q35.0,95.5 35.4,93.6Q35.8,91.8 37.9,90.4Q40.0,89.0 45.1,89.4Q50.2,89.8 52.2,88.8Q54.2,87.8 55.5,85.2Q56.8,82.8 56.6,81.9Q56.5,81.0 55.9,80.6Z M106.8,25.1Q105.2,28.0 105.1,30.4Q105.0,32.8 108.0,40.0Q111.0,47.2 110.6,51.5Q110.2,55.8 107.4,59.5Q104.5,63.2 104.9,63.5Q105.2,63.8 110.2,63.6Q115.2,63.5 124.8,51.9Q134.2,40.2 134.8,40.6Q135.2,41.0 130.2,54.8Q125.2,68.5 125.2,69.2Q125.2,70.0 127.6,73.5Q130.0,77.0 132.0,81.5Q134.0,86.0 134.6,85.6Q135.2,85.2 135.9,83.2Q136.5,81.2 137.2,72.8Q138.0,64.2 138.5,63.2Q139.0,62.2 140.4,61.0Q141.8,59.8 143.9,59.2Q146.0,58.8 150.2,59.1Q154.5,59.5 160.9,58.6Q167.2,57.8 172.9,55.1Q178.5,52.5 175.4,50.4Q172.2,48.2 166.4,45.8Q160.5,43.2 152.9,41.4Q145.2,39.5 140.6,39.1Q136.0,38.8 131.9,33.4Q127.8,28.0 122.4,23.1Q117.0,18.2 115.9,18.2Q114.8,18.2 111.5,20.2Q108.2,22.2 106.8,25.1Z"/>
+            <path fill="#F47725" d="M194.4,65.6Q194.2,64.8 188.6,59.9Q183.0,55.0 175.8,57.5Q168.5,60.0 168.0,60.5Q167.5,61.0 162.0,61.8Q156.5,62.5 150.2,62.5Q144.0,62.5 142.9,63.4Q141.8,64.2 141.4,65.4Q141.0,66.5 140.5,73.9Q140.0,81.2 138.9,84.5Q137.8,87.8 136.9,88.8Q136.0,89.8 136.0,90.8Q136.0,91.8 136.2,92.1Q136.5,92.5 137.6,92.5Q138.8,92.5 140.9,91.8Q143.0,91.0 143.6,90.4Q144.2,89.8 152.4,86.0Q160.5,82.2 163.9,81.1Q167.2,80.0 167.8,79.4Q168.2,78.8 180.9,73.1Q193.5,67.5 194.0,67.0Q194.5,66.5 194.4,65.6Z M86.2,3.1Q82.8,2.5 82.2,3.8Q81.8,5.0 84.9,34.8Q88.0,64.5 88.5,65.1Q89.0,65.8 90.5,65.8Q92.0,65.8 95.4,64.8Q98.8,63.8 101.2,61.8Q103.8,59.8 105.2,57.5Q106.8,55.2 107.2,51.5Q107.8,47.8 104.9,40.5Q102.0,33.2 101.9,30.9Q101.8,28.5 102.8,25.4Q103.8,22.2 105.5,20.4Q107.2,18.5 109.5,17.2Q111.8,16.0 111.9,15.2Q112.0,14.5 107.6,11.8Q103.2,9.0 96.5,6.4Q89.8,3.8 86.2,3.1Z"/>
+          </svg>
+          <h3 class="text-[16px] font-black text-gray-900">홈 화면 설치 & 데이터 백업</h3>
+        </div>
+        <button type="button" onclick="closeSystemModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold text-sm">✕</button>
+      </div>
+
+      <!-- Section A: Device-Aware PWA Home Screen Install -->
+      <div class="rounded-2xl bg-orange-50/70 border border-orange-200/80 p-3.5 mb-4">
+        <div class="text-[13px] font-black text-[#EA580C] mb-1.5">📲 스마트폰 홈 화면에 앱 아이콘 추가</div>
+        <div id="install-env-guide" class="text-[12px] text-gray-700 leading-relaxed space-y-1.5"></div>
+
+        <div class="mt-3 flex gap-2">
+          <button
+            id="btn-pwa-prompt"
+            type="button"
+            onclick="triggerNativeInstallPrompt()"
+            class="hidden flex-1 py-2.5 px-3 rounded-xl sk-gradient-bg text-white text-[12px] font-extrabold"
+          >
+            📲 지금 바로 앱 설치하기
+          </button>
+          <button
+            type="button"
+            onclick="copyCurrentPageUrl()"
+            class="flex-1 py-2.5 px-3 rounded-xl bg-white border border-orange-300 text-[#EA580C] text-[12px] font-extrabold active:bg-orange-50"
+          >
+            🔗 현재 주소 복사
+          </button>
+          <button
+            type="button"
+            onclick="window.open(window.location.href, '_blank')"
+            class="py-2.5 px-3 rounded-xl bg-gray-900 text-white text-[12px] font-extrabold active:scale-95 transition-transform"
+          >
+            ↗ 새 창으로 열기
+          </button>
+        </div>
+        <div id="url-copy-msg" class="mt-1.5 text-[11px] font-extrabold text-emerald-700"></div>
+      </div>
+
+      <!-- Section B: 1-Tap Backup / Restore Code -->
+      <div class="rounded-2xl bg-gray-50 border border-gray-200 p-3.5">
+        <div class="text-[13px] font-black text-gray-900 mb-1">💾 1-Tap 학습/오답 데이터 백업 & 복원</div>
+        <p class="text-[11.5px] text-gray-500 leading-relaxed mb-2.5">
+          현재 기기에 자동 저장됩니다. 다른 브라우저로 옮기거나 영구 보관하려면 백업 코드를 복사해 두세요.
+        </p>
+        <textarea
+          id="backup-textarea"
+          class="w-full h-20 p-2.5 rounded-xl bg-white border border-gray-300 text-[11px] font-mono text-gray-800 resize-none focus:outline-none focus:border-[#F47725]"
+          placeholder="백업 코드가 표시됩니다. 복원하려면 코드를 붙여넣으세요."
+        ></textarea>
+
+        <div class="grid grid-cols-2 gap-2 mt-2">
+          <button
+            type="button"
+            onclick="copyBackupData()"
+            class="py-2.5 px-3 rounded-xl bg-gray-900 text-white text-[12px] font-extrabold active:scale-95 transition-transform"
+          >
+            📋 백업 코드 복사
+          </button>
+          <button
+            type="button"
+            onclick="restoreBackupData()"
+            class="py-2.5 px-3 rounded-xl bg-white border border-gray-300 text-gray-800 text-[12px] font-extrabold active:bg-gray-100"
+          >
+            📥 코드로 복원하기
+          </button>
+        </div>
+
+        <div class="mt-2.5 pt-2.5 border-t border-gray-200 flex items-center justify-between">
+          <span id="backup-status-msg" class="text-[11px] font-extrabold text-emerald-600"></span>
+          <button
+            type="button"
+            onclick="handleResetClick()"
+            id="btn-reset-confirm"
+            class="text-[11px] font-extrabold text-[#EA002C] underline"
+          >
+            전체 기록 초기화
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT TRACED SK VECTOR PATHS (NO EXTERNAL IMAGE / DATA URI NEEDED)
+    // =========================================================================
+    const SK_RED_PATH = "M75.1,80.0Q68.5,80.0 68.5,108.9Q68.5,137.8 69.2,138.1Q70.0,138.5 72.5,138.1Q75.0,137.8 77.0,136.6Q79.0,135.5 79.8,134.5Q80.5,133.5 81.2,130.5Q82.0,127.5 82.1,120.5Q82.2,113.5 83.1,114.0Q84.0,114.5 92.4,126.0Q100.8,137.5 107.0,137.9Q113.2,138.2 115.1,138.0Q117.0,137.8 117.0,137.1Q117.0,136.5 105.6,122.1Q94.2,107.8 94.4,107.1Q94.5,106.5 105.2,93.2Q116.0,80.0 108.1,80.0Q100.2,80.0 91.6,91.4Q83.0,102.8 82.4,102.1Q81.8,101.5 81.8,90.8Q81.8,80.0 75.1,80.0Z M55.9,80.6Q55.2,80.2 49.2,79.1Q43.2,78.0 40.5,78.1Q37.8,78.2 33.4,79.8Q29.0,81.2 26.4,83.9Q23.8,86.5 22.4,89.9Q21.0,93.2 21.0,96.1Q21.0,99.0 21.8,101.2Q22.5,103.5 25.4,106.5Q28.2,109.5 35.4,113.2Q42.5,117.0 44.1,118.6Q45.8,120.2 46.0,121.5Q46.2,122.8 45.4,124.5Q44.5,126.2 42.1,127.2Q39.8,128.2 36.0,128.0Q32.2,127.8 27.9,126.1Q23.5,124.5 21.0,129.0Q18.5,133.5 18.8,134.0Q19.0,134.5 21.6,135.8Q24.2,137.0 27.0,137.8Q29.8,138.5 35.9,138.8Q42.0,139.0 46.6,137.6Q51.2,136.2 53.0,135.0Q54.8,133.8 57.0,130.5Q59.2,127.2 59.8,125.4Q60.2,123.5 60.2,120.9Q60.2,118.2 59.2,115.4Q58.2,112.5 54.9,109.2Q51.5,106.0 44.4,102.4Q37.2,98.8 36.1,97.1Q35.0,95.5 35.4,93.6Q35.8,91.8 37.9,90.4Q40.0,89.0 45.1,89.4Q50.2,89.8 52.2,88.8Q54.2,87.8 55.5,85.2Q56.8,82.8 56.6,81.9Q56.5,81.0 55.9,80.6Z M106.8,25.1Q105.2,28.0 105.1,30.4Q105.0,32.8 108.0,40.0Q111.0,47.2 110.6,51.5Q110.2,55.8 107.4,59.5Q104.5,63.2 104.9,63.5Q105.2,63.8 110.2,63.6Q115.2,63.5 124.8,51.9Q134.2,40.2 134.8,40.6Q135.2,41.0 130.2,54.8Q125.2,68.5 125.2,69.2Q125.2,70.0 127.6,73.5Q130.0,77.0 132.0,81.5Q134.0,86.0 134.6,85.6Q135.2,85.2 135.9,83.2Q136.5,81.2 137.2,72.8Q138.0,64.2 138.5,63.2Q139.0,62.2 140.4,61.0Q141.8,59.8 143.9,59.2Q146.0,58.8 150.2,59.1Q154.5,59.5 160.9,58.6Q167.2,57.8 172.9,55.1Q178.5,52.5 175.4,50.4Q172.2,48.2 166.4,45.8Q160.5,43.2 152.9,41.4Q145.2,39.5 140.6,39.1Q136.0,38.8 131.9,33.4Q127.8,28.0 122.4,23.1Q117.0,18.2 115.9,18.2Q114.8,18.2 111.5,20.2Q108.2,22.2 106.8,25.1Z";
+    const SK_ORANGE_PATH = "M194.4,65.6Q194.2,64.8 188.6,59.9Q183.0,55.0 175.8,57.5Q168.5,60.0 168.0,60.5Q167.5,61.0 162.0,61.8Q156.5,62.5 150.2,62.5Q144.0,62.5 142.9,63.4Q141.8,64.2 141.4,65.4Q141.0,66.5 140.5,73.9Q140.0,81.2 138.9,84.5Q137.8,87.8 136.9,88.8Q136.0,89.8 136.0,90.8Q136.0,91.8 136.2,92.1Q136.5,92.5 137.6,92.5Q138.8,92.5 140.9,91.8Q143.0,91.0 143.6,90.4Q144.2,89.8 152.4,86.0Q160.5,82.2 163.9,81.1Q167.2,80.0 167.8,79.4Q168.2,78.8 180.9,73.1Q193.5,67.5 194.0,67.0Q194.5,66.5 194.4,65.6Z M86.2,3.1Q82.8,2.5 82.2,3.8Q81.8,5.0 84.9,34.8Q88.0,64.5 88.5,65.1Q89.0,65.8 90.5,65.8Q92.0,65.8 95.4,64.8Q98.8,63.8 101.2,61.8Q103.8,59.8 105.2,57.5Q106.8,55.2 107.2,51.5Q107.8,47.8 104.9,40.5Q102.0,33.2 101.9,30.9Q101.8,28.5 102.8,25.4Q103.8,22.2 105.5,20.4Q107.2,18.5 109.5,17.2Q111.8,16.0 111.9,15.2Q112.0,14.5 107.6,11.8Q103.2,9.0 96.5,6.4Q89.8,3.8 86.2,3.1Z";
+
+    // =========================================================================
+    // 2. COMPLETE 58-QUESTION DATASET
+    // =========================================================================
+    const QUESTIONS = [
+      // Part 1: 특수 구문 (원급·비교급·최상급) 1~15
+      { id: 1, category: "특수 구문", sentence: "A recent study said Praville had the ( ) economy in the region last year.", options: ["strong", "stronger", "strongest", "strongly"], ans: 2, clues: ["the", "in the region"], rule: "정관사 the + 범위(in the region) → 최상급 공식" },
+      { id: 2, category: "특수 구문", sentence: "Ms. Davenport is considered the ( ) senior executive of Yanpro Insurance, Inc.", options: ["eloquence", "more eloquent", "eloquently", "most eloquent"], ans: 3, clues: ["the", "senior executive", "of Yanpro Insurance, Inc."], rule: "정관사 the + 명사 수식 + 범위(of ~) → 최상급 형용사" },
+      { id: 3, category: "특수 구문", sentence: "The design team’s newest member is as ( ) as some of the older members.", options: ["competently", "competent", "more competent", "most competent"], ans: 1, clues: ["is", "as", "as"], rule: "be동사 보어 자리 + as ~ as 원급 비교 → 형용사 원급" },
+      { id: 4, category: "특수 구문", sentence: "The convention will be attended by some of the ( ) politicians in the country.", options: ["most prominent", "prominence", "more prominently", "prominently"], ans: 0, clues: ["the", "politicians", "in the country"], rule: "정관사 the + 복수명사 수식 + 범위(in ~) → 최상급 형용사" },
+      { id: 5, category: "특수 구문", sentence: "Pillhurst Express is as ( ) to client requests as larger courier companies.", options: ["most responsive", "responsive", "responsiveness", "responsively"], ans: 1, clues: ["is", "as", "as"], rule: "be동사 뒤 보어 자리 + as ~ as 원급 → 형용사 원급" },
+      { id: 6, category: "특수 구문", sentence: "Outsourcing the billing procedures is considerably cheaper ( ) performing the work in-house.", options: ["within", "between", "than", "to"], ans: 2, clues: ["cheaper"], rule: "비교급(cheaper) 짝꿍 접속사/전치사 → than" },
+      { id: 7, category: "특수 구문", sentence: "These days, government inspectors examine factory machinery even ( ) than before.", options: ["more careful", "most careful", "most carefully", "more carefully"], ans: 3, clues: ["examine", "even", "than"], rule: "일반동사(examine) 수식(부사) + even + than → 비교급 부사" },
+      { id: 8, category: "특수 구문", sentence: "Ravenbam Tower is the ( ) of all structures in Attium City.", options: ["higher", "high", "highest", "highly"], ans: 2, clues: ["the", "of all structures"], rule: "정관사 the + of all ~ 전체 범위 → 최상급" },
+      { id: 9, category: "특수 구문", sentence: "Rainbow Florist features the ( ) roses and tulips in the entire region.", options: ["freshly", "fresher", "freshest", "fresh"], ans: 2, clues: ["the", "roses and tulips", "in the entire region"], rule: "정관사 the + 명사 수식 + in ~ 범위 → 최상급" },
+      { id: 10, category: "특수 구문", sentence: "Extech mobile phones are much ( ) than those of its competitors and offer the latest in wireless technology.", options: ["slim", "slimmer", "slimmest", "slimly"], ans: 1, clues: ["are", "much", "than"], rule: "be동사 보어 + 비교급 강조(much) + than → 비교급 형용사" },
+      { id: 11, category: "특수 구문", sentence: "Journalists from The Montgomery Gazette gathered ( ) information about the scandal as the police department did.", options: ["more than", "as much", "as many", "the most"], ans: 1, clues: ["information", "as"], rule: "뒤의 as와 호응 + 불가산명사(information) 수식 → as much" },
+      { id: 12, category: "특수 구문", sentence: "Ms. Scott’s speech at the technology conference was ( ) longer than the keynote address.", options: ["too", "so", "even", "very"], ans: 2, clues: ["longer", "than"], rule: "비교급(longer) 강조 부사 5인방(much, even, still, far, a lot) → even" },
+      { id: 13, category: "특수 구문", sentence: "Big Travels is ( ) than any of its competitors.", options: ["rapidly", "more rapidly", "most rapidly", "rapid"], ans: 1, clues: ["than"], rule: "비교 대상 연결어 than 앞 → 비교급 형태 선택" },
+      { id: 14, category: "특수 구문", sentence: "No one on the team works ( ) than Mr. Murphy.", options: ["hard", "harder", "hardest", "hardly"], ans: 1, clues: ["works", "than"], rule: "동사(works) 수식 + than → 비교급 harder" },
+      { id: 15, category: "특수 구문", sentence: "Mr. Tratoni is the ( ) designer in the country.", options: ["greater", "greatest", "great", "greatly"], ans: 1, clues: ["the", "designer", "in the country"], rule: "정관사 the + 명사 + in ~ 범위 → 최상급 greatest" },
+
+      // Part 2: 시제 (Tenses) 16~34
+      { id: 16, category: "시제", sentence: "A few international flights now ( ) the airport every day.", options: ["leave", "will leave", "leaves", "left"], ans: 0, clues: ["A few international flights", "every day"], rule: "every day(반복 습관) + 복수주어(flights) → 현재시제 복수동사" },
+      { id: 17, category: "시제", sentence: "Yesterday, Avant Office Supplies ( ) the government’s approval to open a new branch.", options: ["obtained", "has obtained", "is obtaining", "obtain"], ans: 0, clues: ["Yesterday"], rule: "명백한 과거 시점 부사(Yesterday) → 단순과거 시제" },
+      { id: 18, category: "시제", sentence: "To prevent accidents, the factory ( ) a new set of safety procedures last month.", options: ["suggests", "suggest", "suggested", "is suggesting"], ans: 2, clues: ["last month"], rule: "과거 시점(last month) → 단순과거 시제" },
+      { id: 19, category: "시제", sentence: "Next fall, the Metro Art Museum ( ) local and national artists.", options: ["will exhibit", "exhibit", "exhibiting", "exhibited"], ans: 0, clues: ["Next fall"], rule: "미래 시점(Next fall) → 미래시제(will + 동사원형)" },
+      { id: 20, category: "시제", sentence: "Usually, every editor of Weekly Issue ( ) busy on Fridays.", options: ["is", "been", "will be", "are"], ans: 0, clues: ["Usually", "every editor", "on Fridays"], rule: "Usually/on Fridays(현재 습관) + every 단수취급 → 단수 현재동사 is" },
+      { id: 21, category: "시제", sentence: "The general manager ( ) China two weeks ago for the regular factory inspection.", options: ["will visit", "visits", "visited", "visit"], ans: 2, clues: ["two weeks ago"], rule: "~ ago(명백한 과거) → 단순과거 시제" },
+      { id: 22, category: "시제", sentence: "A real estate agent ( ) to appraise the building next week.", options: ["came", "is coming", "coming", "had come"], ans: 1, clues: ["next week"], rule: "왕래발착동사(come) 현재진행형 + 미래부사(next week) → 확정된 미래" },
+      { id: 23, category: "시제", sentence: "Ms. Stanley ( ) her new position as head of finances last Monday.", options: ["is starting", "to start", "will start", "started"], ans: 3, clues: ["last Monday"], rule: "과거 시점(last Monday) → 단순과거 시제" },
+      { id: 24, category: "시제", sentence: "With great excitement, Mr. Thompson ( ) yesterday that the company’s stocks are at an all-time high.", options: ["announce", "announces", "announcing", "announced"], ans: 3, clues: ["yesterday"], rule: "과거 부사(yesterday) → 단순과거 시제" },
+      { id: 25, category: "시제", sentence: "Several of the company’s programmers ( ) to attend an IT workshop tomorrow.", options: ["went", "are going", "go", "is going"], ans: 1, clues: ["Several of the company’s programmers", "tomorrow"], rule: "복수주어(Several ~ programmers) + tomorrow → be going to 미래표현" },
+      { id: 26, category: "시제", sentence: "The Barnes family ( ) Barnes Manufacturing Company for seventy years.", options: ["operates", "has operated", "had operated", "operated"], ans: 1, clues: ["for seventy years"], rule: "for + 기간(70년 동안 계속) → 현재완료(have/has + p.p.)" },
+      { id: 27, category: "시제", sentence: "Ms. Hanson ( ) filling out the application before the doctor was ready.", options: ["had finished", "finishes", "is finishing", "has finished"], ans: 0, clues: ["before", "was ready"], rule: "before + 과거시제(was)보다 더 먼저 일어난 일 → 과거완료(had + p.p.)" },
+      { id: 28, category: "시제", sentence: "By three o’clock tomorrow, the manager ( ) the building’s utility bill.", options: ["paid", "will have paid", "is going to pay", "pays"], ans: 1, clues: ["By three o’clock tomorrow"], rule: "By + 미래 시점(완료 기준점) → 미래완료(will have + p.p.)" },
+      { id: 29, category: "시제", sentence: "Since he was hired 10 years ago, Mr. Horton ( ) to new departments several times.", options: ["has transferred", "is transferring", "transfers", "transferred"], ans: 0, clues: ["Since", "several times"], rule: "Since + 과거시점 ~ 이래로 쭉 → 현재완료(has + p.p.)" },
+      { id: 30, category: "시제", sentence: "Rounders, Inc., a furniture retailer, ( ) about the prices before it placed an order.", options: ["inquires", "had inquired", "will have inquired", "would be inquiring"], ans: 1, clues: ["before", "placed"], rule: "before + 과거시제(placed) 이전 동작(대과거) → 과거완료(had + p.p.)" },
+      { id: 31, category: "시제", sentence: "Stan Doering ( ) his first major film production by the end of next year.", options: ["completed", "completes", "had completed", "will have completed"], ans: 3, clues: ["by the end of next year"], rule: "by + 미래 시점(내년 말까지 완료) → 미래완료(will have + p.p.)" },
+      { id: 32, category: "시제", sentence: "Over the past year, residents of Linsville ( ) more than $10,000 to local charities.", options: ["is donating", "have donated", "donate", "will donate"], ans: 1, clues: ["Over the past year", "residents"], rule: "Over the past year(지난 1년간 지속) + 복수주어 → 현재완료(have + p.p.)" },
+      { id: 33, category: "시제", sentence: "Since its launch last year, the van ( ) to the top of the domestic market.", options: ["will rise", "will be rising", "rises", "has risen"], ans: 3, clues: ["Since its launch last year"], rule: "Since + 과거 시점(작년 출시 이래) → 현재완료(has + p.p.)" },
+      { id: 34, category: "시제", sentence: "Before he asked to speak to the manager, the client ( ) a refund from the cashier.", options: ["requests", "will request", "had requested", "is requesting"], ans: 2, clues: ["Before", "asked"], rule: "Before + 과거시제(asked)보다 앞선 동작 → 과거완료(had + p.p.)" },
+
+      // Part 3: 동명사 (Gerunds) 35~58
+      { id: 35, category: "동명사", sentence: "Conducting customer surveys ( ) companies to obtain valuable feedback.", options: ["allow", "allows", "is allowed", "allowing"], ans: 1, clues: ["Conducting customer surveys", "companies"], rule: "동명사 주어(Conducting ~)는 단수 취급 → 단수동사 allows" },
+      { id: 36, category: "동명사", sentence: "( ) the trust of its clients is important to Fidelis Industries.", options: ["Maintained", "Maintenance", "Maintaining", "Maintain"], ans: 2, clues: ["the trust of its clients", "is"], rule: "주어 자리 + 뒤에 목적어(the trust ~) 수반 → 동명사 Maintaining" },
+      { id: 37, category: "동명사", sentence: "Mr. Quinn recommends ( ) recycled products to help protect the environment.", options: ["purchasing", "to purchase", "purchased", "purchase"], ans: 0, clues: ["recommends"], rule: "recommend + 동명사(-ing) 전용 목적어 공식" },
+      { id: 38, category: "동명사", sentence: "To prevent accidents, avoid ( ) the machine near water or wet surfaces.", options: ["operation", "operated", "operating", "operate"], ans: 2, clues: ["avoid", "the machine"], rule: "avoid + 동명사(-ing) 전용 목적어 공식" },
+      { id: 39, category: "동명사", sentence: "Ms. Traynor is used to ( ) with customer complaints over the phone.", options: ["deal", "dealing", "dealt", "deals"], ans: 1, clues: ["is used to"], rule: "be used to + 동명사(-ing) (~하는 데 익숙하다)" },
+      { id: 40, category: "동명사", sentence: "Ms. Bora was busy ( ) the survey results all week.", options: ["analyzing", "analyze", "analysis", "analytic"], ans: 0, clues: ["was busy"], rule: "be busy + 동명사(-ing) (~하느라 바쁘다)" },
+      { id: 41, category: "동명사", sentence: "The board delayed ( ) the advertising firm’s headquarters to New York.", options: ["relocate", "has relocated", "relocating", "is relocating"], ans: 2, clues: ["delayed"], rule: "delay + 동명사(-ing) 전용 목적어 공식" },
+      { id: 42, category: "동명사", sentence: "The construction team finished ( ) a new subway exit on Forester Road.", options: ["building", "will build", "build", "builds"], ans: 0, clues: ["finished"], rule: "finish + 동명사(-ing) 전용 목적어 공식" },
+      { id: 43, category: "동명사", sentence: "Breetowne’s government officials are committed to ( ) the people to their fullest capacity.", options: ["served", "serving", "services", "serves"], ans: 1, clues: ["are committed to"], rule: "be committed to(전치사 to) + 동명사(-ing) 공식" },
+      { id: 44, category: "동명사", sentence: "Mr. Park had some difficulty ( ) to his new job, as he had never worked in the field.", options: ["adjusting", "adjustment", "adjust", "adjusted"], ans: 0, clues: ["had some difficulty"], rule: "have difficulty + (in) 동명사(-ing) (~하는 데 어려움을 겪다)" },
+      { id: 45, category: "동명사", sentence: "Management should consider ( ) the company’s old computers with new ones.", options: ["replacing", "replacement", "replace", "replaced"], ans: 0, clues: ["consider", "the company’s old computers"], rule: "consider + 동명사(-ing) 전용 목적어 공식" },
+      { id: 46, category: "동명사", sentence: "Every day, the investor reads articles about new ( ) in modern technology.", options: ["develop", "developed", "development", "developing"], ans: 2, clues: ["new", "in modern technology"], rule: "형용사(new) 수식 + 뒤에 목적어 없음 → 순수 명사 development" },
+      { id: 47, category: "동명사", sentence: "The county government depends on donations from local businesses for ( ) historical buildings.", options: ["maintaining", "to maintain", "maintains", "maintenance"], ans: 0, clues: ["for", "historical buildings"], rule: "전치사(for) 뒤 + 뒤에 목적어(historical buildings) 수반 → 동명사 maintaining" },
+      { id: 48, category: "동명사", sentence: "Starting in May, the program updates will begin ( ) the newest version of the software.", options: ["supportive", "supporting", "supported", "support"], ans: 1, clues: ["will begin"], rule: "begin + 동명사(-ing) / to부정사 목적어 공식 → supporting" },
+      { id: 49, category: "동명사", sentence: "Applicants should submit three letters of ( ) with their application forms.", options: ["to recommend", "recommended", "recommendation", "recommending"], ans: 2, clues: ["letters of"], rule: "전치사 of 뒤 + 목적어 없음(관용명사: letter of recommendation 추천서)" },
+      { id: 50, category: "동명사", sentence: "A front desk employee’s duties include ( ) guest room reservation in the hotel’s database.", options: ["confirmation", "confirms", "confirming", "confirmed"], ans: 2, clues: ["include", "guest room reservation"], rule: "include + 동명사(-ing) 전용 목적어 공식" },
+      { id: 51, category: "동명사", sentence: "( ) deleted files is sometimes possible if you contact the IT department.", options: ["Recover", "Recovery", "Recovered", "Recovering"], ans: 3, clues: ["deleted files", "is"], rule: "주어 자리 + 뒤에 목적어(deleted files) 수반 → 동명사 Recovering" },
+      { id: 52, category: "동명사", sentence: "Ms. Peters will receive the ( ) for her magazine article next Monday.", options: ["paying", "pays", "payment", "paid"], ans: 2, clues: ["the", "for her magazine article"], rule: "정관사(the) 뒤 + 목적어 없음 → 순수 명사 payment" },
+      { id: 58, category: "동명사", sentence: "The directors postponed ( ) an additional members to their board.", options: ["to appoint", "appointing", "appointed", "appoint"], ans: 1, clues: ["postponed", "an additional members"], rule: "postpone + 동명사(-ing) 전용 목적어 공식" }
+    ];
+
+    // =========================================================================
+    // 3. PWA DYNAMIC 512x512 APP ICON (DRAWN WITH PATH2D SK VECTOR) + MANIFEST
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("btn-pwa-prompt");
+      if (btn) btn.classList.remove("hidden");
+    });
+
+    function setupPwaAssetsWithSkLogo() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        // Pure white background
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Futuristic SK Orange-Red outer accent ring
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, "#EA002C");
+        grad.addColorStop(1, "#F47725");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        ctx.roundRect(24, 24, 464, 464, 104);
+        ctx.stroke();
+
+        // Draw exact SK vector paths via Path2D
+        ctx.save();
+        const scale = 1.65;
+        const offsetX = Math.round((512 - 200 * scale) / 2);
+        const offsetY = 66;
+        ctx.translate(offsetX, offsetY);
+        ctx.scale(scale, scale);
+
+        const redPath = new Path2D(SK_RED_PATH);
+        ctx.fillStyle = "#EA002C";
+        ctx.fill(redPath);
+
+        const orangePath = new Path2D(SK_ORANGE_PATH);
+        ctx.fillStyle = "#F47725";
+        ctx.fill(orangePath);
+        ctx.restore();
+
+        // Bottom A+ CBT Pill Badge
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(146, 372, 220, 56, 28);
+        ctx.fill();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "900 28px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("A+ 영어 CBT", 256, 401);
+
+        const iconDataUrl = canvas.toDataURL("image/png");
+
+        // Attach Apple Touch Icon & Standard Favicon
+        const appleLink = document.createElement("link");
+        appleLink.rel = "apple-touch-icon";
+        appleLink.href = iconDataUrl;
+        document.head.appendChild(appleLink);
+
+        const faviconLink = document.createElement("link");
+        faviconLink.rel = "icon";
+        faviconLink.type = "image/png";
+        faviconLink.href = iconDataUrl;
+        document.head.appendChild(faviconLink);
+
+        // Attach Dynamic Web App Manifest
+        const manifestObj = {
+          name: "SK hynix · 너의 A+을 위하여",
+          short_name: "SK A+ CBT",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#FFFFFF",
+          theme_color: "#FFFFFF",
+          icons: [
+            {
+              src: iconDataUrl,
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "any maskable"
+            }
+          ]
+        };
+        const manifestUri = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = manifestUri;
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+    }
+
+    function renderInstallGuide() {
+      const box = document.getElementById("install-env-guide");
+      if (!box) return;
+
+      const isInIframe = (() => {
+        try { return window.self !== window.top; } catch (e) { return true; }
+      })();
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
+
+      if (isInIframe) {
+        box.innerHTML = `
+          <p><strong>현재 미리보기(프레임) 화면</strong>에서 열려 있어 브라우저의 홈 화면 추가 버튼이 숨겨져 있습니다.</p>
+          <p>1. 이 HTML 파일을 스마트폰으로 전송하거나 브라우저 새 탭에서 직접 여세요.</p>
+          <p>2. <strong>갤럭시(Chrome/삼성인터넷):</strong> 우측 상단 <strong>⋮</strong> → <strong>현재 페이지 추가 / 홈 화면에 추가</strong></p>
+          <p>3. <strong>아이폰(Safari):</strong> 하단 <strong>공유(□↑)</strong> → <strong>홈 화면에 추가</strong></p>
+        `;
+      } else if (isInApp) {
+        box.innerHTML = `
+          <p><strong>카카오톡/인앱 브라우저</strong>에서는 홈 화면 추가가 제한됩니다.</p>
+          <p>1. 아래 <strong>현재 주소(URL) 복사</strong>를 누른 뒤 <strong>Safari</strong> 또는 <strong>Chrome</strong> 주소창에 붙여넣으세요.</p>
+          <p>2. 기본 브라우저 메뉴에서 <strong>홈 화면에 추가</strong>를 선택하면 SK 로고 앱 아이콘이 생성됩니다.</p>
+        `;
+      } else if (isIOS) {
+        box.innerHTML = `
+          <p><strong>아이폰(Safari) 홈 화면 설치 방법:</strong></p>
+          <p>1. 화면 하단 중앙의 <strong>공유 버튼(□↑)</strong>을 누르세요.</p>
+          <p>2. 메뉴를 아래로 내려 <strong>[홈 화면에 추가]</strong>를 탭하면 SK 로고 아이콘이 바탕화면에 설치됩니다.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <p><strong>안드로이드(Chrome / 삼성인터넷) 설치 방법:</strong></p>
+          <p>1. 브라우저 우측 상단 <strong>메뉴(⋮)</strong> 또는 하단 <strong>메뉴(≡)</strong>를 누르세요.</p>
+          <p>2. <strong>[홈 화면에 추가]</strong> 또는 <strong>[앱 설치]</strong>를 누르면 SK 로고 앱 아이콘이 생성됩니다.</p>
+        `;
+      }
+    }
+
+    async function triggerNativeInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (e) {}
+      deferredInstallPrompt = null;
+      document.getElementById("btn-pwa-prompt").classList.add("hidden");
+    }
+
+    function copyCurrentPageUrl() {
+      const msg = document.getElementById("url-copy-msg");
+      const temp = document.createElement("textarea");
+      temp.value = window.location.href;
+      document.body.appendChild(temp);
+      temp.select();
+      temp.setSelectionRange(0, 99999);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(temp);
+      msg.textContent = ok
+        ? "✓ 현재 페이지 주소가 복사되었습니다! Safari나 Chrome에 붙여넣으세요."
+        : "브라우저 상단 주소창을 길게 눌러 복사해주세요.";
+    }
+
+    // =========================================================================
+    // 3. SAFE PERSISTENT STATE (localStorage + window.name DUAL SYNC)
+    // =========================================================================
+    const STORAGE_KEY = "sk_hynix_cbt_v3";
+    const OPTION_LETTERS = ["a", "b", "c", "d"];
+
+    const state = {
+      tab: "home",
+      doneIds: [],
+      wrongCounts: {},    // { [qId]: count }
+      userAnswers: {},    // { [qId]: selectedIndex }
+      category: "ALL",
+      random: false,
+      wrongOnly: false,
+      autoAdvance: true,
+      queue: QUESTIONS.map(q => q.id),
+      cursor: 0
+    };
+
+    let autoTimer = null;
+    let resetArmed = false;
+
+    function getWrongIdList() {
+      return Object.keys(state.wrongCounts).map(Number).sort((a, b) => a - b);
+    }
+
+    function triggerSaveVisual() {
+      const pill = document.getElementById("save-indicator");
+      const txt = document.getElementById("save-indicator-text");
+      if (!pill || !txt) return;
+      txt.textContent = "저장 완료 ✓";
+      pill.style.transform = "scale(1.08)";
+      setTimeout(() => {
+        if (pill) pill.style.transform = "scale(1)";
+        if (txt) txt.textContent = "자동저장 ✓";
+      }, 650);
+    }
+
+    function saveState() {
+      const snapshot = JSON.stringify({
+        doneIds: state.doneIds,
+        wrongCounts: state.wrongCounts,
+        userAnswers: state.userAnswers,
+        category: state.category,
+        random: state.random,
+        wrongOnly: state.wrongOnly,
+        autoAdvance: state.autoAdvance,
+        queue: state.queue,
+        cursor: state.cursor
+      });
+
+      try {
+        window.localStorage.setItem(STORAGE_KEY, snapshot);
+      } catch (e) {}
+
+      try {
+        window.name = STORAGE_KEY + "::" + snapshot;
+      } catch (e) {}
+
+      updateAllBadges();
+      triggerSaveVisual();
+    }
+
+    function loadState() {
+      let raw = null;
+      try {
+        raw = window.localStorage.getItem(STORAGE_KEY);
+      } catch (e) {}
+
+      if (!raw) {
+        try {
+          if (typeof window.name === "string" && window.name.startsWith(STORAGE_KEY + "::")) {
+            raw = window.name.slice((STORAGE_KEY + "::").length);
+          }
+        } catch (e) {}
+      }
+
+      if (!raw) return;
+
+      try {
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.doneIds)) state.doneIds = data.doneIds;
+        if (data.wrongCounts && typeof data.wrongCounts === "object") state.wrongCounts = data.wrongCounts;
+        if (data.userAnswers && typeof data.userAnswers === "object") state.userAnswers = data.userAnswers;
+        if (typeof data.category === "string") state.category = data.category;
+        if (typeof data.random === "boolean") state.random = data.random;
+        if (typeof data.wrongOnly === "boolean") state.wrongOnly = data.wrongOnly;
+        if (typeof data.autoAdvance === "boolean") state.autoAdvance = data.autoAdvance;
+        if (Array.isArray(data.queue) && data.queue.length > 0) state.queue = data.queue;
+        if (typeof data.cursor === "number" && data.cursor >= 0) {
+          state.cursor = Math.min(data.cursor, state.queue.length - 1);
+        }
+      } catch (e) {}
+    }
+
+    function shuffleArray(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildQueue(resetCursor) {
+      let filtered = QUESTIONS.slice();
+      if (state.wrongOnly) {
+        const wrongSet = new Set(getWrongIdList());
+        filtered = filtered.filter(q => wrongSet.has(q.id));
+      } else if (state.category !== "ALL") {
+        filtered = filtered.filter(q => q.category === state.category);
+      }
+
+      const ids = filtered.map(q => q.id);
+      state.queue = state.random ? shuffleArray(ids) : ids;
+
+      if (resetCursor) {
+        state.cursor = 0;
+      } else if (state.cursor >= state.queue.length) {
+        state.cursor = Math.max(0, state.queue.length - 1);
+      }
+    }
+
+    function clearPendingAutoAdvance() {
+      if (autoTimer) {
+        clearTimeout(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    // =========================================================================
+    // 4. CLUE HIGHLIGHTER & SENTENCE FORMATTERS
+    // =========================================================================
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function buildClueHighlightedHtml(qObj) {
+      let html = qObj.sentence.replace(
+        /\(\s*\)/,
+        `<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-red-50 border border-[#EA002C] text-[#EA002C] font-black">${qObj.options[qObj.ans]}</span>`
+      );
+
+      if (Array.isArray(qObj.clues)) {
+        qObj.clues.forEach((cluePhrase) => {
+          const pattern = new RegExp(`(?<![a-zA-Z0-9-])(${escapeRegExp(cluePhrase)})(?![a-zA-Z0-9-])`, "i");
+          html = html.replace(pattern, `<span class="clue">$1</span>`);
+        });
+      }
+      return html;
+    }
+
+    function buildMainSentenceHtml(qObj, chosenIdx) {
+      if (chosenIdx === undefined) {
+        return qObj.sentence.replace(
+          /\(\s*\)/,
+          `<span class="inline-block min-w-[76px] px-2 py-0.5 mx-1 rounded-lg bg-gray-100 border border-dashed border-gray-300 text-gray-400 text-center">&nbsp;</span>`
+        );
+      }
+      const correctWord = qObj.options[qObj.ans];
+      if (chosenIdx === qObj.ans) {
+        return qObj.sentence.replace(
+          /\(\s*\)/,
+          `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-emerald-50 border border-emerald-500 text-emerald-700 font-black">${correctWord}</span>`
+        );
+      }
+      return qObj.sentence.replace(
+        /\(\s*\)/,
+        `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-red-50 border border-[#EA002C] text-[#EA002C] font-black">${correctWord}</span>`
+      );
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & UI RENDERING
+    // =========================================================================
+    function updateAllBadges() {
+      const wrongTotal = getWrongIdList().length;
+      const doneTotal = state.doneIds.length;
+
+      document.getElementById("tab-wrong-badge").textContent = String(wrongTotal);
+      document.getElementById("kpi-done").textContent = String(doneTotal);
+      document.getElementById("kpi-wrong").textContent = String(wrongTotal);
+      document.getElementById("notes-total-num").textContent = String(wrongTotal);
+    }
+
+    function switchTab(tabName) {
+      clearPendingAutoAdvance();
+      state.tab = tabName;
+
+      const tabs = ["home", "quiz", "notes"];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        const isActive = t === tabName;
+
+        view.classList.toggle("hidden", !isActive);
+        if (isActive) {
+          btn.classList.remove("border-transparent", "text-gray-500", "font-bold");
+          btn.classList.add("border-[#EA002C]", "text-[#EA002C]", "font-extrabold");
+        } else {
+          btn.classList.remove("border-[#EA002C]", "text-[#EA002C]", "font-extrabold");
+          btn.classList.add("border-transparent", "text-gray-500", "font-bold");
+        }
+      });
+
+      updateAllBadges();
+
+      if (tabName === "quiz") {
+        if (state.queue.length === 0) {
+          state.wrongOnly = false;
+          state.category = "ALL";
+          buildQueue(true);
+        }
+        renderQuiz();
+      } else if (tabName === "notes") {
+        renderNotes();
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function launchQuiz({ random, wrongOnly, category }) {
+      clearPendingAutoAdvance();
+      state.random = Boolean(random);
+      state.wrongOnly = Boolean(wrongOnly);
+      state.category = category || "ALL";
+
+      if (state.wrongOnly) {
+        const wList = getWrongIdList();
+        if (wList.length === 0) return;
+        wList.forEach((id) => {
+          delete state.userAnswers[id];
+        });
+      }
+
+      buildQueue(true);
+      saveState();
+      switchTab("quiz");
+    }
+
+    function setCategoryFilter(cat) {
+      clearPendingAutoAdvance();
+      state.wrongOnly = false;
+      state.category = cat;
+      buildQueue(true);
+      saveState();
+      renderQuiz();
+    }
+
+    function exitWrongDrill() {
+      clearPendingAutoAdvance();
+      state.wrongOnly = false;
+      state.category = "ALL";
+      buildQueue(true);
+      saveState();
+      renderQuiz();
+    }
+
+    function toggleRandomMode() {
+      clearPendingAutoAdvance();
+      state.random = !state.random;
+      buildQueue(true);
+      saveState();
+      renderQuiz();
+    }
+
+    function reshuffleCurrentQueue() {
+      clearPendingAutoAdvance();
+      buildQueue(true);
+      saveState();
+      renderQuiz();
+    }
+
+    function toggleAutoAdvance() {
+      clearPendingAutoAdvance();
+      state.autoAdvance = !state.autoAdvance;
+      saveState();
+      renderQuizControls();
+    }
+
+    function renderQuizControls() {
+      // Category Pills
+      ["ALL", "특수 구문", "시제", "동명사"].forEach((c) => {
+        const el = document.getElementById(`cat-btn-${c}`);
+        if (!el) return;
+        const active = !state.wrongOnly && state.category === c;
+        el.className = active
+          ? "px-3 py-1.5 rounded-full text-[11.5px] font-extrabold whitespace-nowrap bg-gray-900 text-white"
+          : "px-3 py-1.5 rounded-full text-[11.5px] font-extrabold whitespace-nowrap bg-gray-100 text-gray-600";
+      });
+
+      // Random Button
+      const rndBtn = document.getElementById("btn-toggle-random");
+      const reshuffleBtn = document.getElementById("btn-reshuffle");
+      if (state.random) {
+        rndBtn.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-orange-300 bg-orange-50 text-[#EA580C]";
+        rndBtn.textContent = "🔀 랜덤 ON";
+        reshuffleBtn.classList.remove("hidden");
+      } else {
+        rndBtn.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-gray-200 bg-white text-gray-600";
+        rndBtn.textContent = "🔀 랜덤 OFF";
+        reshuffleBtn.classList.add("hidden");
+      }
+
+      // Auto-Advance Button
+      const autoBtn = document.getElementById("btn-toggle-auto");
+      if (state.autoAdvance) {
+        autoBtn.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-emerald-300 bg-emerald-50 text-emerald-700";
+        autoBtn.textContent = "⚡ 자동넘김 ON";
+      } else {
+        autoBtn.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-gray-200 bg-white text-gray-600";
+        autoBtn.textContent = "⚡ 자동넘김 OFF";
+      }
+
+      // Wrong Drill Banner
+      const drillBanner = document.getElementById("wrong-drill-banner");
+      drillBanner.classList.toggle("hidden", !state.wrongOnly);
+    }
+
+    function renderQuiz() {
+      renderQuizControls();
+
+      if (state.wrongOnly) {
+        const wSet = new Set(getWrongIdList());
+        state.queue = state.queue.filter((id) => wSet.has(id));
+        if (state.queue.length === 0) {
+          state.wrongOnly = false;
+          state.category = "ALL";
+          buildQueue(true);
+          renderQuizControls();
+        }
+      }
+
+      if (state.cursor >= state.queue.length) {
+        state.cursor = Math.max(0, state.queue.length - 1);
+      }
+
+      const total = state.queue.length;
+      const currentNum = state.cursor + 1;
+      document.getElementById("quiz-counter-label").textContent = `현재 ${currentNum} / ${total}`;
+      document.getElementById("quiz-progress-fill").style.width = `${Math.round((currentNum / total) * 100)}%`;
+
+      // Jump Dropdown
+      const selectEl = document.getElementById("quiz-jump-select");
+      selectEl.innerHTML = state.queue.map((qId, idx) => {
+        const isW = Boolean(state.wrongCounts[qId]);
+        const isD = state.doneIds.includes(qId);
+        const tag = isW ? " [오답]" : isD ? " [완료]" : "";
+        return `<option value="${idx}" ${idx === state.cursor ? "selected" : ""}>${idx + 1}번 (Q${String(qId).padStart(2, "0")})${tag}</option>`;
+      }).join("");
+
+      const activeId = state.queue[state.cursor];
+      const qObj = QUESTIONS.find((q) => q.id === activeId);
+      const chosenIdx = state.userAnswers[qObj.id];
+      const hasAnswered = chosenIdx !== undefined;
+      const isRight = hasAnswered && chosenIdx === qObj.ans;
+      const isHold = hasAnswered && chosenIdx !== qObj.ans;
+
+      const cardBorderClass = isHold
+        ? "border-2 border-[#EA002C] shadow-[0_10px_28px_rgba(234,0,44,0.14)]"
+        : isRight
+          ? "border-2 border-emerald-500 shadow-[0_10px_28px_rgba(16,185,129,0.14)]"
+          : "border border-gray-200 shadow-[0_6px_22px_rgba(17,24,39,0.04)]";
+
+      const statusBadgeHtml = isHold
+        ? `<span class="px-2.5 py-1 rounded-full bg-[#EA002C] text-white text-[11px] font-black">⏸ 오답 HOLD · 핵심 단서 확인</span>`
+        : isRight
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-black">✓ 정답 완료</span>`
+          : `<span class="text-[11.5px] font-extrabold text-gray-400">Q${String(qObj.id).padStart(2, "0")}</span>`;
+
+      const optionsHtml = qObj.options.map((optStr, idx) => {
+        let btnClass = "border-gray-200 bg-white text-gray-900 hover:border-gray-300";
+        let badgeClass = "bg-gray-100 text-gray-600 border-gray-200";
+        let statusTag = "";
+
+        if (hasAnswered) {
+          if (idx === qObj.ans) {
+            btnClass = "border-emerald-500 bg-emerald-50/90 text-emerald-950 font-extrabold";
+            badgeClass = "bg-emerald-500 text-white border-emerald-500";
+            statusTag = `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10.5px] font-black">✓ 정답</span>`;
+          } else if (idx === chosenIdx) {
+            btnClass = "border-[#EA002C] bg-red-50/90 text-red-950 font-extrabold";
+            badgeClass = "bg-[#EA002C] text-white border-[#EA002C]";
+            statusTag = `<span class="px-2 py-0.5 rounded-full bg-[#EA002C] text-white text-[10.5px] font-black">✕ 오답</span>`;
+          } else {
+            btnClass = "border-gray-100 bg-gray-50/70 text-gray-400";
+            badgeClass = "bg-gray-100 text-gray-400 border-gray-100";
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="handleAnswerSelect(${qObj.id}, ${idx})"
+            class="w-full min-h-[50px] px-3.5 py-2.5 rounded-2xl border-[1.5px] ${btnClass} flex items-center gap-3 text-left active:scale-[0.99] transition-all"
+          >
+            <span class="w-7 h-7 rounded-lg border ${badgeClass} text-[12px] font-black flex items-center justify-center shrink-0 uppercase">
+              ${OPTION_LETTERS[idx]}
+            </span>
+            <span class="text-[15px] leading-snug flex-1">${optStr}</span>
+            ${statusTag}
+          </button>
+        `;
+      }).join("");
+
+      const drawerHtml = isRight
+        ? `
+          <div class="mt-4 px-3.5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+            <span class="text-[12.5px] font-extrabold text-emerald-800">
+              ✓ 정답입니다! ${state.autoAdvance ? "다음 문항으로 이동합니다..." : "다음 버튼을 눌러주세요."}
+            </span>
+            <button
+              type="button"
+              onclick="nextQuestion()"
+              class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11.5px] font-extrabold shrink-0"
+            >
+              다음 →
+            </button>
+          </div>
+        `
+        : isHold
+          ? `
+            <div class="mt-4 p-4 rounded-2xl bg-[#FFFBFB] border-[1.5px] border-red-200">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-[12px] font-black text-[#EA002C]">🔍 파란색 동그라미 단서 & 공식</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#EA002C] text-white text-[11px] font-black">
+                  정답: ${OPTION_LETTERS[qObj.ans]}. ${qObj.options[qObj.ans]}
+                </span>
+              </div>
+
+              <div class="p-3 rounded-xl bg-white border border-gray-200 text-[14.5px] font-bold text-gray-900 leading-relaxed mb-2.5">
+                ${buildClueHighlightedHtml(qObj)}
+              </div>
+
+              <div class="formula mb-3">
+                💡 ${qObj.rule}
+              </div>
+
+              <button
+                type="button"
+                onclick="nextQuestion()"
+                class="w-full py-3.5 px-4 rounded-xl sk-gradient-bg text-white text-[14px] font-extrabold shadow-[0_6px_18px_rgba(234,0,44,0.22)] active:scale-[0.99] transition-transform"
+              >
+                이해 완료 · 다음 문항으로 →
+              </button>
+            </div>
+          `
+          : "";
+
+      document.getElementById("quiz-card-mount").innerHTML = `
+        <article class="rounded-3xl bg-white p-4 sm:p-5 ${cardBorderClass} transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-lg sk-gradient-bg text-white text-[11px] font-extrabold">
+              ${qObj.category} · ${String(qObj.id).padStart(2, "0")}번
+            </span>
+            ${statusBadgeHtml}
+          </div>
+
+          <p class="text-[16.5px] font-bold text-gray-900 leading-[1.68] mb-4 break-keep">
+            ${buildMainSentenceHtml(qObj, chosenIdx)}
+          </p>
+
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${drawerHtml}
+        </article>
+      `;
+    }
+
+    function handleAnswerSelect(qId, optIdx) {
+      clearPendingAutoAdvance();
+      const qObj = QUESTIONS.find((q) => q.id === qId);
+      if (!qObj) return;
+
+      state.userAnswers[qId] = optIdx;
+
+      if (optIdx === qObj.ans) {
+        if (!state.doneIds.includes(qId)) {
+          state.doneIds.push(qId);
+        }
+        saveState();
+        renderQuiz();
+
+        if (state.autoAdvance) {
+          autoTimer = setTimeout(() => {
+            nextQuestion();
+          }, 600);
+        }
+      } else {
+        state.wrongCounts[qId] = (state.wrongCounts[qId] || 0) + 1;
+        state.doneIds = state.doneIds.filter((id) => id !== qId);
+        saveState();
+        renderQuiz();
+      }
+    }
+
+    function nextQuestion() {
+      clearPendingAutoAdvance();
+      if (state.cursor < state.queue.length - 1) {
+        state.cursor += 1;
+      } else {
+        state.cursor = 0;
+      }
+      saveState();
+      renderQuiz();
+    }
+
+    function prevQuestion() {
+      clearPendingAutoAdvance();
+      if (state.cursor > 0) {
+        state.cursor -= 1;
+      } else {
+        state.cursor = state.queue.length - 1;
+      }
+      saveState();
+      renderQuiz();
+    }
+
+    function jumpToQueueIndex(val) {
+      clearPendingAutoAdvance();
+      const idx = parseInt(val, 10);
+      if (!isNaN(idx) && idx >= 0 && idx < state.queue.length) {
+        state.cursor = idx;
+        saveState();
+        renderQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 6. WRONG ANSWER NOTEBOOK ("오답노트")
+    // =========================================================================
+    function renderNotes() {
+      updateAllBadges();
+      const wrongIds = getWrongIdList();
+      const container = document.getElementById("notes-list-mount");
+      const drillBtn = document.getElementById("btn-start-wrong-drill");
+
+      if (wrongIds.length === 0) {
+        drillBtn.disabled = true;
+        drillBtn.classList.add("opacity-45");
+        container.innerHTML = `
+          <div class="rounded-3xl bg-gray-50 border border-dashed border-gray-300 p-8 text-center">
+            <div class="text-3xl mb-2">✅</div>
+            <div class="text-[15px] font-black text-gray-900 mb-1">저장된 오답이 없습니다!</div>
+            <div class="text-[12px] text-gray-500 mb-4">문제풀기 탭에서 틀린 문항은 이곳에 자동 보관됩니다.</div>
+            <button
+              type="button"
+              onclick="switchTab('quiz')"
+              class="px-5 py-3 rounded-xl sk-gradient-bg text-white text-[13px] font-extrabold"
+            >
+              문제풀기 탭으로 이동 →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      drillBtn.disabled = false;
+      drillBtn.classList.remove("opacity-45");
+
+      container.innerHTML = wrongIds.map((id) => {
+        const qObj = QUESTIONS.find((q) => q.id === id);
+        const count = state.wrongCounts[id] || 1;
+        return `
+          <article class="rounded-2xl bg-white border border-gray-200 border-l-4 border-l-[#EA002C] p-4 shadow-[0_4px_14px_rgba(17,24,39,0.03)]">
+            <div class="flex items-center justify-between gap-2 flex-wrap mb-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg sk-gradient-bg text-white text-[11px] font-extrabold">
+                  ${qObj.category} · ${String(qObj.id).padStart(2, "0")}번
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-red-50 border border-red-200 text-[#EA002C] text-[11px] font-black">
+                  ${count}회 오답
+                </span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#EA002C] text-white text-[11px] font-black">
+                정답: ${OPTION_LETTERS[qObj.ans]}. ${qObj.options[qObj.ans]}
+              </span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-gray-50 border border-gray-200/80 text-[14px] font-bold text-gray-900 leading-relaxed mb-2.5">
+              ${buildClueHighlightedHtml(qObj)}
+            </div>
+
+            <div class="formula mb-3">
+              💡 ${qObj.rule}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="retrySingleNote(${qObj.id})"
+                class="py-2.5 px-3 rounded-xl bg-gray-900 text-white text-[12px] font-extrabold active:scale-95 transition-transform"
+              >
+                다시 풀기 →
+              </button>
+              <button
+                type="button"
+                onclick="masterClearNote(${qObj.id})"
+                class="py-2.5 px-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[12px] font-extrabold active:bg-emerald-100"
+              >
+                ✓ 마스터 완료 (해제)
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function retrySingleNote(qId) {
+      delete state.userAnswers[qId];
+      state.wrongOnly = false;
+      state.random = false;
+      state.category = "ALL";
+      buildQueue(false);
+      const pos = state.queue.indexOf(qId);
+      if (pos !== -1) state.cursor = pos;
+      saveState();
+      switchTab("quiz");
+    }
+
+    function masterClearNote(qId) {
+      delete state.wrongCounts[qId];
+      if (!state.doneIds.includes(qId)) {
+        state.doneIds.push(qId);
+      }
+      saveState();
+      renderNotes();
+    }
+
+    // =========================================================================
+    // 7. SYSTEM MODAL (INSTALL GUIDE + 1-TAP BACKUP / RESTORE)
+    // =========================================================================
+    function createBackupCode() {
+      const compact = { d: state.doneIds, w: state.wrongCounts };
+      return "SKHYNIX1:" + btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+    }
+
+    function openSystemModal() {
+      resetArmed = false;
+      document.getElementById("btn-reset-confirm").textContent = "전체 기록 초기화";
+      document.getElementById("url-copy-msg").textContent = "";
+      document.getElementById("backup-status-msg").textContent = "";
+      document.getElementById("backup-textarea").value = createBackupCode();
+      renderInstallGuide();
+      document.getElementById("system-modal").classList.remove("hidden");
+    }
+
+    function closeSystemModal() {
+      document.getElementById("system-modal").classList.add("hidden");
+    }
+
+    function copyBackupData() {
+      const box = document.getElementById("backup-textarea");
+      const msg = document.getElementById("backup-status-msg");
+      box.value = createBackupCode();
+      box.select();
+      box.setSelectionRange(0, 99999);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {}
+      msg.className = "text-[11px] font-extrabold " + (ok ? "text-emerald-600" : "text-[#EA580C]");
+      msg.textContent = ok ? "✓ 백업 코드 복사 완료!" : "입력창을 길게 눌러 복사하세요.";
+    }
+
+    function restoreBackupData() {
+      const raw = document.getElementById("backup-textarea").value.trim();
+      const msg = document.getElementById("backup-status-msg");
+      try {
+        if (!raw.startsWith("SKHYNIX1:")) throw new Error("Invalid header");
+        const decoded = decodeURIComponent(escape(atob(raw.slice(9))));
+        const obj = JSON.parse(decoded);
+        state.doneIds = Array.isArray(obj.d) ? obj.d : [];
+        state.wrongCounts = obj.w && typeof obj.w === "object" ? obj.w : {};
+        state.userAnswers = {};
+        saveState();
+        msg.className = "text-[11px] font-extrabold text-emerald-600";
+        msg.textContent = "✓ 복원 성공! 오답노트에 반영되었습니다.";
+        if (state.tab === "notes") renderNotes();
+        if (state.tab === "quiz") renderQuiz();
+      } catch (e) {
+        msg.className = "text-[11px] font-extrabold text-[#EA002C]";
+        msg.textContent = "✕ 올바른 백업 코드가 아닙니다.";
+      }
+    }
+
+    function handleResetClick() {
+      const btn = document.getElementById("btn-reset-confirm");
+      const msg = document.getElementById("backup-status-msg");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "정말 초기화할까요? (한 번 더 탭)";
+        return;
+      }
+      resetArmed = false;
+      btn.textContent = "전체 기록 초기화";
+      clearPendingAutoAdvance();
+      state.doneIds = [];
+      state.wrongCounts = {};
+      state.userAnswers = {};
+      state.wrongOnly = false;
+      state.category = "ALL";
+      buildQueue(true);
+      saveState();
+      document.getElementById("backup-textarea").value = createBackupCode();
+      msg.className = "text-[11px] font-extrabold text-emerald-600";
+      msg.textContent = "✓ 전체 학습/오답 기록이 초기화되었습니다.";
+      if (state.tab === "notes") renderNotes();
+      if (state.tab === "quiz") renderQuiz();
+    }
+
+    // =========================================================================
+    // 8. INIT
+    // =========================================================================
+    loadState();
+    setupPwaAssetsWithSkLogo();
+    updateAllBadges();
+    switchTab("home");
+  </script>
+</body>
+</html>
